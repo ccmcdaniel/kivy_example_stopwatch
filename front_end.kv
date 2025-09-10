@@ -1,0 +1,84 @@
+#:kivy 2.3.0
+
+
+<StopWatchView>:
+    BoxLayout:
+        id: layoutWindow
+        orientation: 'vertical'
+
+        # sets to stretch with window
+        width: self.parent.width
+        height: self.parent.height
+        center_x: self.parent.center_x
+        center_y: self.parent.center_y
+        spacing: 10
+        padding: 20
+
+        # Sets the background of a canvas
+        canvas.before:
+            Color:
+                rgba: 1, 1, 1, 1
+            Rectangle:
+                pos: self.pos
+                size: self.size
+        
+        Label:
+            canvas.before:
+                Color:
+                    rgba: 0.95, 0.95, 0.95, 1
+                Rectangle:
+                    pos: self.pos
+                    size: self.size
+
+            text: "Stopwatch App"
+            size: (self.parent.width - 40, 100)
+            size_hint: (None, None)
+            valign: 'center'
+            font_size: 35
+            color: 0, 0, 0, 1
+
+        Label:
+            id: lblTime
+            text: "0"
+            size: (self.parent.width - 40, 100)
+            size_hint: (None, None)
+            valign: 'center'
+            font_size: 35
+            color: 0, 0, 0, 1
+            
+
+        BoxLayout:
+            orientation: "horizontal"
+            size_hint: None, None
+            size: (360, 60)
+            pos_hint: {'center_x': 0.5, 'center_y': 0.5}
+                
+            canvas.before:
+                Color:
+                    rgba: 0.95, 0.88, 0.88, 1
+                Rectangle:
+                    pos: self.pos
+                    size: self.size
+
+            Button:
+                text: "Start"
+                size: (120, 60)
+                size_hint: (None, None)
+                on_press: root.StartClick() 
+
+            Button:
+                text: "Stop"
+                size: (120, 60)
+                size_hint: (None, None)
+                on_press: root.StopClick()
+                
+            Button:
+                text: "Reset"
+                size: (120, 60)
+                size_hint: (None, None)
+                on_press: root.ResetClick()
+
+
+        BoxLayout:
+            id: extraSpace
+            
